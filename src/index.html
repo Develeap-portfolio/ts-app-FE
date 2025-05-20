@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Person Manager</title>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Person Manager</h1>
+      <p>A simple application to manage person records</p>
+    </header>
+    
+    <div class="form-container">
+      <h2>Add New Person</h2>
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" class="form-control" placeholder="Enter name">
+        <div id="name-error" class="error-message"></div>
+      </div>
+      
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" id="age" class="form-control" placeholder="Enter age">
+        <div id="age-error" class="error-message"></div>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" class="form-control" placeholder="Enter email">
+        <div id="email-error" class="error-message"></div>
+      </div>
+      
+      <div class="btn-group">
+        <button id="add-person-btn" class="btn">Add Person</button>
+        <button id="refresh-btn" class="btn btn-secondary">Refresh List</button>
+      </div>
+    </div>
+    
+    <h2>Person List</h2>
+    <div id="persons-container" class="persons-container">
+      <!-- Person cards will be rendered here -->
+    </div>
+  </div>
+</body>
+</html>
