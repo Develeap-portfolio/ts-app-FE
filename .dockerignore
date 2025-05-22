@@ -6,11 +6,7 @@ yarn-error.log
 .pnpm-debug.log
 
 # Build output
-dist
-build
-.next
-out
-coverage
+dist  # Keep this line to exclude dist directory
 
 # Development files
 .git
@@ -31,9 +27,9 @@ coverage
 .prettierrc
 .babelrc
 jest.config.js
-tsconfig.json
 *.config.js
 !webpack.config.js
+!tsconfig.json
 
 # Test files
 __tests__

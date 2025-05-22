@@ -8,11 +8,18 @@ services:
     ports:
       - "80:80"
     environment:
-      - API_URL=${API_URL:-https://talcrmapp.servehttp.com}
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:80"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 10s
+      - API_URL=https://talcrmapp.servehttp.com
+    # Make sure there are no commands or volume mounts here that might run setup.sh
+
+  debug:
+    image: alpine:latest
+    volumes:
+      - ./dist:/app/dist:ro
+    command: >
+      /bin/sh -c "
+      echo 'Debugging container started' &&
+      ls -la /app/dist &&
+      cat /app/dist/index.html &&
+      echo 'Debug complete' &&
+      tail -f /dev/null
+      "
