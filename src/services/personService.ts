@@ -11,12 +11,10 @@ export interface ApiResponse<T> {
 
 // Helper to build URLs
 const buildUrl = (path: string): string => {
-  // In development, use relative URLs to leverage webpack's proxy
-  if (process.env.NODE_ENV === 'development') {
-    return path;
-  }
-  // In production, use the full URL from config
-  return `${config.apiUrl}${path}`;
+  // Always use the full URL from config
+  const url = `${config.apiUrl}${path}`;
+  console.log('Building URL:', url, 'Config API URL:', config.apiUrl);
+  return url;
 };
 
 export const getPersons = async (): Promise<ApiResponse<Person[]>> => {
