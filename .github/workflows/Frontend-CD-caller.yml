@@ -1,0 +1,24 @@
+name: Frontend-CD-caller
+
+on:
+  workflow_dispatch:  # Enables manual trigger from GitHub UI
+    inputs:
+      app_version:
+        description: "app version to deploy"
+        required: false
+        default: latest
+        type: string
+
+permissions:
+  contents: write      # Needed to push changes, create releases, etc.
+  actions: write        # Optional, default is read
+  packages: write
+  
+jobs:
+  app_deploy:
+    uses: Develeap-portfolio/gitOps-chart-repo/.github/workflows/update-image-tag.yml@main
+    with:
+      environment: 'production'
+      appUpdates: '{"frontend-app":"${{ inputs.app_version }}"}'
+    secrets:
+      PAT: ${{ secrets.GITOPS_PAT }}
