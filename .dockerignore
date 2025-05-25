@@ -26,8 +26,8 @@ dist  # Keep this line to exclude dist directory
 .eslintrc
 .prettierrc
 .babelrc
-jest.config.js
 *.config.js
+!jest.config.js
 !webpack.config.js
 !tsconfig.json
 

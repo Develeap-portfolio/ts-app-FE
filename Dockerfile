@@ -9,11 +9,22 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 
-# Copy source code (excluding node_modules and dist via .dockerignore)
+# Copy source code
 COPY . .
+
+# Run unit tests with proper TypeScript support
+RUN echo "Running unit tests..." && \
+    NODE_ENV=test npm test -- --ci --runInBand || \
+    (echo "Tests failed! Build aborted." && exit 1)
 
 # Build the application with webpack
 RUN npm run build
+
+# Create health check file directly in dist with version from package.json
+RUN echo '{"status":"healthy","timestamp":"'$(date -u +"%Y-%m-%dT%H:%M:%SZ")'","version":"'$(node -p "require('./package.json').version")'"}' > dist/health.json
+
+# Create a version.json file for frontend consumption
+RUN echo '{"version":"'$(node -p "require('./package.json').version")'","buildTime":"'$(date -u +"%Y-%m-%dT%H:%M:%SZ")'"}' > dist/version.json
 
 # Stage 2: Run stage
 FROM nginx:alpine AS production

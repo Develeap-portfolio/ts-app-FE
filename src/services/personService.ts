@@ -17,6 +17,10 @@ const buildUrl = (path: string): string => {
   return url;
 };
 
+// Configure axios defaults
+axios.defaults.headers.common['Content-Type'] = 'application/json';
+axios.defaults.timeout = 30000; // 30 seconds timeout
+
 export const getPersons = async (): Promise<ApiResponse<Person[]>> => {
   try {
     const url = buildUrl('/person');

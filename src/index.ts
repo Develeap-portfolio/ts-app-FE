@@ -3,11 +3,8 @@ import { getPersons, addPerson, deletePerson } from './services/personService';
 import { Notification, NotificationType } from './components/Notification';
 import { Spinner } from './components/Spinner';
 import { validateEmail, validateName, validateAge } from './utils/validation';
-import packageJson from '../package.json';
+import { config } from './config';
 import './styles.css';
-
-// Use the default export instead of named export
-const version = packageJson.version;
 
 document.addEventListener('DOMContentLoaded', () => {
   // Form elements
@@ -28,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (headerElement) {
     const versionElement = document.createElement('div');
     versionElement.className = 'version-info';
-    versionElement.textContent = `Version: ${version}`;
+    versionElement.textContent = `Version: ${config.version}`;
     headerElement.appendChild(versionElement);
   }
   
