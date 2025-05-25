@@ -93,5 +93,5 @@ jobs:
           curl -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $GITHUB_TOKEN" \
-            https://api.github.com/repos/Develeap-portfolio/person-frontend/actions/workflows/Frontend-CD-caller.yml/dispatches \
+            https://api.github.com/repos/Develeap-portfolio/ts-app-FE/actions/workflows/Frontend-CD-caller.yml/dispatches \
             -d "{\"ref\":\"main\",\"inputs\":{\"app_version\":\"$VERSION\"}}"
