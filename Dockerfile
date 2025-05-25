@@ -35,6 +35,9 @@ RUN apk add --no-cache bash
 # Copy the built files from build stage
 COPY --from=build /app/dist /usr/share/nginx/html
 
+# Copy package.json for reference
+COPY --from=build /app/package.json /usr/share/nginx/html/package.json
+
 # Copy nginx template
 COPY nginx.conf /etc/nginx/templates/default.conf.template
 
